@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const DEFAULT_SETTINGS = {
-  partnerName: 'Jamie',
-  yourName: 'Sam',
+  partnerName: '[NAME]',
+  yourName: '[YOUR NAME]',
   since: '2024-01-01',
   accent: '#C93A24',
   // uploaded photo filenames for the you/me circles ('' = plain colour)
