@@ -62,7 +62,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .scrap .tape.two { left: 88%; top: 2%; transform: rotate(38deg); }
 .hero-art { display: block; width: 100%; overflow: visible; }
 
-.band { position: relative; z-index: 2; margin: 0 calc(50% - 50vw) 56px; transform: rotate(-1.5deg); overflow: hidden; box-shadow: 0 8px 16px -8px rgba(40,25,15,.55); }
+.band { position: relative; z-index: 2; margin: 0 calc(50% - 50vw) 56px; transform: rotate(-1.5deg); overflow: hidden; box-shadow: 4px 8px 16px -8px rgba(40,25,15,.55); }
 /* 35mm film: sprocket holes punched top and bottom (they move with the film), frames between */
 .marquee { display: flex; width: max-content; }
 .film { gap: 14px; padding: 26px 7px 40px; background-color: #1C1512; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='12'><rect x='5' y='2' width='12' height='8' rx='2' fill='%23F1E4CE'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='12'><rect x='5' y='2' width='12' height='8' rx='2' fill='%23F1E4CE'/></svg>"), var(--grain), linear-gradient(rgba(255,255,255,.06), transparent 30%, transparent 70%, rgba(255,255,255,.05)); background-repeat: repeat-x, repeat-x, repeat, no-repeat; background-position: 0 6px, 0 calc(100% - 6px), 0 0, 0 0; }
@@ -93,7 +93,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* scrapbook: a real book; each .leaf is one sheet hinged on the spine, front = right page, back = next left page */
 .scrapbook { position: relative; }
 .book-view { max-width: 1040px; margin: 0 auto; }
-.book-view.single { overflow: hidden; }
+/* hides the left-hand page, but leaves room for the shadow and the page edges */
+.book-view.single { clip-path: inset(-20px -20px -40px 0); }
 .book { position: relative; width: 100%; aspect-ratio: 2 / 1.32; perspective: 2400px; }
 .book.closed { transform: translateX(-25%); }
 /* phones: the book is twice the view's width and shifted so only the right-hand page shows */
@@ -148,6 +149,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .turn span { position: absolute; top: 50%; margin-top: -28px; font: 700 48px 'Caveat', cursive; opacity: 0; }
 .turn.prev span { left: 10px; }
 .turn.next span { right: 10px; }
+/* phones: down in the page corner, clear of the photos */
+.book-view.single .turn.next span { top: auto; bottom: 4px; margin: 0; }
 .turn:hover:not(:disabled) span, .turn:focus-visible span { opacity: .55; }
 
 /* tied together */
@@ -157,7 +160,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .tied-photo.dragging { cursor: grabbing; box-shadow: var(--shadow-lift); }
 .tied-photo img { pointer-events: none; -webkit-user-drag: none; }
 .tied-cap { margin: 8px 0 0; font-size: 26px; text-align: center; }
-.rope { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rope { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
 /* notes */
 .note { --line: 39px; position: relative; flex: none; width: min(100%, 470px); margin: 0; padding: 32px 28px 30px; border-radius: 1px 1px 2px 18px / 1px 1px 2px 6px; background-image: var(--paper), linear-gradient(rgba(255,255,255,.3), transparent 30%, transparent 75%, rgba(0,0,0,.06)); background-size: 480px, auto; background-blend-mode: multiply; box-shadow: var(--shadow); font-size: 30px; line-height: var(--line); transform: rotate(var(--r)); }
@@ -191,13 +194,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .layer.goo { bottom: 40px; }
 .layer.labels { top: auto; height: 40px; }
 .blob { width: 116px; height: 116px; border-radius: 50%; border: 3px solid var(--ink); background-size: cover; background-position: center 18%; }
-/* phones: blobs start closer so they stay inside the panel */
-@media (max-width: 480px) { .blobs { --spread: .55; height: 160px; } .blob, .label { width: 76px; } .blob { height: 76px; } }
 .blob.a { background-color: #F2A7A4; }
 .blob.b { background-color: #F6CF6B; }
 .label { width: 116px; font-weight: 700; font-size: 28px; }
+/* phones: blobs start closer so they stay inside the panel */
+@media (max-width: 480px) { .blobs { --spread: .55; height: 160px; } .blob, .label { width: 76px; } .blob { height: 76px; } }
 .top-heart { position: absolute; top: -20px; left: 50%; margin-left: -22px; }
 .line { margin: 0; min-height: 40px; font-size: 32px; }
+/* phones: the first line takes two rows; keep both so the button stays under the thumb */
+@media (max-width: 480px) { .line { min-height: 2.5em; } }
 /* a cloth label sewn on by hand. Its thickness is a darker edge below; the shadow follows the page's one light */
 .btn { --edge: color-mix(in srgb, var(--accent) 68%, #2B0F08); position: relative; min-height: 50px; padding: 12px 30px; border: 0; border-radius: 5px; background: var(--grain), var(--accent); color: #fff; font: 700 17px 'DM Sans', sans-serif; cursor: pointer; box-shadow: 0 3px 0 var(--edge), 2px 7px 6px hsl(28 40% 28% / .28), 5px 13px 14px hsl(28 40% 28% / .16); }
 .btn::after { content: ''; position: absolute; inset: 5px; border: 1.5px dashed rgba(255,240,230,.6); border-radius: 3px; pointer-events: none; }
@@ -224,7 +229,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .burst-anchor { position: absolute; inset: 0; }
 .lock-title { margin: 0; font-size: 46px; }
 /* pause tab, tucked over the bottom edge of the screen. Only there when something moves */
-.still-tab { display: none; position: fixed; z-index: 120; right: clamp(16px, 4vw, 48px); bottom: -8px; align-items: center; gap: 8px; min-height: 52px; padding: 4px 18px 12px; border: 0; border-radius: 4px 4px 0 0; background: var(--paper) 0 0 / 480px, #FBE3A1; background-blend-mode: multiply; color: var(--ink); font-size: 22px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
+.still-tab { display: none; position: fixed; z-index: 120; right: clamp(16px, 4vw, 48px); bottom: -8px; align-items: center; gap: 8px; min-height: 56px; padding: 4px 18px 12px; border: 0; border-radius: 4px 4px 0 0; background: var(--paper) 0 0 / 480px, #FBE3A1; background-blend-mode: multiply; color: var(--ink); font-size: 22px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
 .lock-text { margin: 0; color: var(--ink-soft); font-size: 18px; }
 .input { width: 100%; padding: 12px 14px; border: 1.5px solid #A98A78; border-radius: 4px; background: #FFFDF8; font: inherit; color: var(--ink); box-shadow: inset 1px 2px 3px hsl(28 40% 28% / .12); }
 .input:focus { border-color: var(--ink); }
@@ -281,7 +286,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .frame:hover { transform: scale(1.08) rotate(-2deg); z-index: 1; }
   /* a sheet turns in held 12fps frames, eased in and out, no overshoot so it never swings through the next page */
   .leaf, .book { transition: transform .9s var(--stop-turn); }
-  .leaf.flipping .leaf-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; animation: turnShade .9s steps(5) both; }
+  .leaf.flipping .leaf-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; animation: turnShade .833s steps(10) both; }
   /* shade towards the spine, and a soft light along the bend of the sheet */
   .leaf.flipping .leaf-front::after { background: linear-gradient(90deg, rgba(40,20,5,.34), rgba(40,20,5,.08) 46%, rgba(255,250,240,.5) 60%, rgba(40,20,5,.1) 76%, rgba(40,20,5,0)); }
   .leaf.flipping .leaf-back::after { background: linear-gradient(270deg, rgba(40,20,5,.34), rgba(40,20,5,.08) 46%, rgba(255,250,240,.5) 60%, rgba(40,20,5,.1) 76%, rgba(40,20,5,0)); }
@@ -319,12 +324,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .btn { transition: transform .333s var(--stop-pop), box-shadow .333s var(--stop-pop); }
   .btn:hover:not(:disabled) { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 5px 0 var(--edge), 4px 12px 10px hsl(28 40% 28% / .24), 9px 22px 22px hsl(28 40% 28% / .16); }
   .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--edge), 1px 2px 2px hsl(28 40% 28% / .3); transition-duration: .083s; }
-  .j1 { animation: jellyA .7s steps(1); }
-  .j2 { animation: jellyB .7s steps(1); }
+  .j1 { animation: jellyA .667s steps(1); }
+  .j2 { animation: jellyB .667s steps(1); }
   @keyframes jellyA { 0% { transform: scale(.8, 1.25); } 12.5%, 25% { transform: scale(1.25, .8); } 37.5% { transform: scale(.9, 1.12); } 50% { transform: scale(1.08, .94); } 62.5% { transform: scale(.97, 1.03); } 75% { transform: scale(1.02, .99); } 87.5%, 100% { transform: scale(1, 1); } }
   @keyframes jellyB { 0% { transform: scale(.8, 1.25); } 12.5%, 25% { transform: scale(1.25, .8); } 37.5% { transform: scale(.9, 1.12); } 50% { transform: scale(1.08, .94); } 62.5% { transform: scale(.97, 1.03); } 75% { transform: scale(1.02, .99); } 87.5%, 100% { transform: scale(1, 1); } }
-  .shake1 { animation: shakeA .45s steps(1); }
-  .shake2 { animation: shakeB .45s steps(1); }
+  .shake1 { animation: shakeA .417s steps(1); }
+  .shake2 { animation: shakeB .417s steps(1); }
   @keyframes shakeA { 20%, 60% { transform: translateX(-10px) rotate(-1deg); } 40%, 80% { transform: translateX(10px) rotate(1deg); } }
   @keyframes shakeB { 20%, 60% { transform: translateX(-10px) rotate(-1deg); } 40%, 80% { transform: translateX(10px) rotate(1deg); } }
   .boil, .title, .sec-head h2, .sec-title, .strip h2, .hold h2, .lock-title, .sign { animation: boil .667s steps(1) infinite; }
@@ -355,11 +360,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .still-tab:hover { transform: translateY(-5px) rotate(-1.5deg); }
   .off :is(.boil, .title, h2, .sign, .marquee, .melt, .melt2), .still :is(.boil, .title, h2, .sign, .marquee, .melt, .melt2) { animation-play-state: paused; }
 }
-.burst { position: absolute; top: 50%; left: 50%; margin: -10px 0 0 -10px; }
+.burst { position: absolute; top: 50%; left: 50%; margin: -16px 0 0 -16px; }
 @media (prefers-reduced-motion: reduce) {
   .burst { display: none; }
   /* the film does not run by itself, so let it be scrolled by hand */
-  .band { overflow-x: auto; }
+  .band { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #6B4C3A #1C1512; }
 }
 
 /* phones and small tablets: one column, smaller overlaps */
@@ -377,5 +382,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .board-aside { font-size: 22px; }
   .tag-card { padding-right: 18px; font-size: 22px; white-space: nowrap; }
   .tag-days { font-size: 30px; }
-  .still-tab { min-height: 48px; padding: 2px 14px 10px; font-size: 19px; }
+  .still-tab { min-height: 56px; padding: 2px 14px 10px; font-size: 19px; }
+}
+@media (max-width: 340px) {
+  .tag-card { padding-right: 14px; font-size: 19px; gap: 7px; }
+  .tag-days { font-size: 26px; }
+  .strip { padding: 12px 22px 16px; }
+  .strip h2 { font-size: 28px; }
 }

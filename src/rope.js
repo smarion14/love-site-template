@@ -17,8 +17,8 @@ export class TiedSim {
 
   clamp(p) {
     p.x = Math.min(Math.max(p.x, 0), Math.max(0, this.W - this.w));
-    // keep 14px clear at the top so the tape on the photo isn't cut off by the board edge
-    p.y = Math.min(Math.max(p.y, 14), Math.max(14, this.H - this.h));
+    // keep clear of the "Tied together" strip that hangs over the top of the board
+    p.y = Math.min(Math.max(p.y, 52), Math.max(52, this.H - this.h));
   }
 
   // start side by side near the middle so a drag across the stage pulls the string taut
@@ -87,7 +87,9 @@ export class TiedSim {
       p.s += ((p.drag ? 1.06 : 1) - p.s) * 0.25;
     }
 
-    const N = pts.length, seg = this.L / (N - 1), a0 = this.anchor(0), b0 = this.anchor(1);
+    const N = pts.length, a0 = this.anchor(0), b0 = this.anchor(1);
+    // photos close together take up the slack, so the string doesn't hang down over a face
+    const seg = Math.min(this.L, Math.hypot(b0.x - a0.x, b0.y - a0.y) * 1.25 + 16) / (N - 1);
     for (let i = 1; i < N - 1; i++) {
       const q = pts[i];
       // reduced motion: heavy damping, so the string hangs smoothly without swinging

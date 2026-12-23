@@ -16,8 +16,9 @@ function daysSince(since) {
 function useSightings(page) {
   useEffect(() => {
     const arrive = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
+      (entries) => entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        // blocks that come into view together still arrive one after another
+        if (i) e.target.style.setProperty('--wait', `${(0.5 + i / 3).toFixed(3)}s`);
         e.target.classList.add('in');
         arrive.unobserve(e.target);
       }),
@@ -228,7 +229,7 @@ function TiedTogether({ you, me }) {
         const nudge = NUDGE[((beat >> 1) + i * 2) % NUDGE.length];
         const [rot, dy] = !p.drag && !reduce && since[i] < DROP.length ? [DROP[since[i]], 0] : p.drag || still ? [0, 0] : nudge;
         el.current.style.transform = `translate(${p.x}px,${(p.y + dy).toFixed(1)}px) rotate(${(p.r + rot).toFixed(2)}deg) scale(${p.s.toFixed(3)})`;
-        el.current.style.zIndex = s.top === i ? 2 : 1;
+        el.current.style.zIndex = s.top === i ? 3 : 1; // the string runs between them
         el.current.classList.toggle('dragging', p.drag);
       });
       if (frame) rope.current.setAttribute('d', s.path());
@@ -257,14 +258,14 @@ function TiedTogether({ you, me }) {
       <TiedPhoto photo={you} label="you" tape={TAPE[0]} refEl={a} handlers={handlers(0)} />
       <TiedPhoto photo={me} label="me" tape={TAPE[1]} refEl={b} handlers={handlers(1)} />
       <p className="hand board-aside">(drag one, the other follows)</p>
-      <svg className="rope" aria-hidden="true"><path ref={rope} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" /></svg>
+      <svg className="rope" aria-hidden="true"><marker id="tie" viewBox="-6 -6 12 12" markerWidth="4" markerHeight="4"><circle r="4.5" fill="var(--accent)" /><path d="M-3 -1.5 Q0 1.5 3 -1" fill="none" stroke="rgba(60,10,5,.45)" strokeWidth="1.5" /></marker><path ref={rope} markerStart="url(#tie)" markerEnd="url(#tie)" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" /></svg>
     </div>
   );
 }
 
 const LINES = ['Two people, a little too far apart.', 'Closer…', 'A bit closer…', 'Almost…', 'There you are. Stay.'];
 // each blob's distance from centre; negative overlaps so the goo filter melts them
-const PULLS = [90, 62, 38, 18, -14];
+const PULLS = [90, 62, 38, 18, -8];
 
 function HoldHands({ you, me }) {
   const [n, setN] = useState(0);

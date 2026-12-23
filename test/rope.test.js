@@ -33,3 +33,12 @@ test('reduced motion: the string hangs in one smooth curve and stays put', () =>
   sim.step();
   assert.ok(Math.abs(sim.pts[12].y - mid) < 0.05, 'at rest');
 });
+
+test('photos side by side: the string stays near the top edge, off the faces', () => {
+  const sim = new TiedSim({ W: 1000, H: 560, w: 200, h: 290 });
+  sim.down(0, sim.ph[0].x, sim.ph[0].y);
+  sim.move(0, sim.ph[1].x - 40, sim.ph[1].y);
+  for (let i = 0; i < 300; i++) sim.step();
+  const lowest = Math.max(...sim.pts.map((p) => p.y));
+  assert.ok(lowest < sim.anchor(1).y + 50, `string hangs to ${lowest}`);
+});

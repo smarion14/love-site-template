@@ -82,6 +82,6 @@ export function TiedCircles({ className, you, me }) {
 const BURST = [[-110, -70, -30, 'var(--accent)'], [110, -70, 30, '#F2A7A4'], [-150, 10, -50, '#F6CF6B'], [150, 10, 50, 'var(--accent)'], [-60, -110, -15, '#F6CF6B'], [60, -110, 15, '#F2A7A4']];
 export function Burst() {
   return BURST.map(([dx, dy, rot, fill], i) => (
-    <Heart key={i} size={20} className="burst" fill={fill} style={{ '--dx': `${dx}px`, '--dy': `${dy}px`, '--rot': `${rot}deg` }} />
+    <Heart key={i} size={32} className="burst" fill={fill} style={{ '--dx': `${dx}px`, '--dy': `${dy}px`, '--rot': `${rot}deg` }} />
   ));
 }

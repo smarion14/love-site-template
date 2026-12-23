@@ -12,6 +12,7 @@ export default function Lock({ onUnlock }) {
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
+    setError('');
     try {
       await api('/api/login', { method: 'POST', body: { passcode: code } });
       setOpening(true);
