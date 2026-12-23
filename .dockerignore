@@ -1,0 +1,9 @@
+# Nothing is uploaded unless it is listed here, so .env and the photos in data/ never leave this computer.
+*
+!package.json
+!package-lock.json
+!index.html
+!vite.config.js
+!src
+!public
+!server
